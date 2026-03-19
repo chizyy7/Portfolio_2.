@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chizy | Full-Stack Developer & AI Enthusiast</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- 3D Canvas Background -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-logo">
+      <span class="logo-bracket">&lt;</span>Chizy<span class="logo-bracket">/&gt;</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+      <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+      <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+      <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+      <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+    </ul>
+    <div class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" role="button" tabindex="0">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span>Available for work</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="greeting">Hello, I'm</span>
+        <span class="name-3d" id="hero-name">Chizy</span>
+      </h1>
+      <div class="hero-subtitle">
+        <span class="typed-text" id="typed-text"></span>
+        <span class="cursor">|</span>
+      </div>
+      <p class="hero-description">
+        A passionate developer crafting intelligent apps, fintech dashboards,
+        and learning tools — with a love for AI, Python, and TypeScript.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">
+          <span>View My Work</span>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+        <a href="#contact" class="btn btn-secondary">
+          <span>Get In Touch</span>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">10+</span>
+          <span class="stat-label">Repositories</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">5+</span>
+          <span class="stat-label">Languages</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">∞</span>
+          <span class="stat-label">Curiosity</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="cube-container">
+        <div class="cube" id="hero-cube">
+          <div class="face front">HTML</div>
+          <div class="face back">CSS</div>
+          <div class="face left">JS</div>
+          <div class="face right">TS</div>
+          <div class="face top">Python</div>
+          <div class="face bottom">AI/ML</div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-mouse">
+        <div class="scroll-wheel"></div>
+      </div>
+      <span>Scroll down</span>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about section">
+    <div class="section-header">
+      <span class="section-tag">// about.me</span>
+      <h2 class="section-title">Who Am I?</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-card card-3d">
+        <div class="about-avatar">
+          <div class="avatar-ring outer"></div>
+          <div class="avatar-ring inner"></div>
+          <div class="avatar-core">
+            <span>CZ</span>
+          </div>
+        </div>
+        <div class="about-social">
+          <a href="https://github.com/chizyy7" target="_blank" rel="noopener noreferrer" class="social-btn github" aria-label="GitHub Profile">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+      <div class="about-text">
+        <p class="about-intro">
+          Hey! I'm <strong>Chizy</strong> — a self-driven developer from Africa
+          with a burning passion for technology, problem-solving, and creating
+          meaningful digital experiences.
+        </p>
+        <p>
+          I started coding with Python, building games and experimenting with
+          machine learning (including a model to predict the UEFA Champions League
+          winner 🏆). Since then I've expanded into full-stack web development
+          — building fintech dashboards, educational apps, and AI-powered tools.
+        </p>
+        <p>
+          I love diving deep into TypeScript and React, crafting beautiful UIs,
+          and connecting front-end interfaces to intelligent back-end logic.
+          When I'm not coding, you'll find me watching football or exploring
+          the latest in AI research.
+        </p>
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <span class="highlight-icon">🎯</span>
+            <div>
+              <strong>Focused on</strong>
+              <span>Web Apps & AI Integration</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-icon">🌍</span>
+            <div>
+              <strong>Based in</strong>
+              <span>Africa — Building for the World</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-icon">📚</span>
+            <div>
+              <strong>Always</strong>
+              <span>Learning & Experimenting</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <span class="highlight-icon">⚽</span>
+            <div>
+              <strong>Passions</strong>
+              <span>Coding, Football & Innovation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="skills section">
+    <div class="section-header">
+      <span class="section-tag">// tech.stack</span>
+      <h2 class="section-title">Skills & Technologies</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card" data-skill="html" style="--delay: 0s">
+        <div class="skill-icon-wrap">
+          <div class="skill-icon html">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.23-2.622L5.412 4.41l.698 8.01h9.126l-.326 3.426-2.91.804-2.955-.81-.188-2.11H6.248l.33 4.171L12 19.351l5.379-1.443.744-8.157H8.531z"/></svg>
+          </div>
+        </div>
+        <span class="skill-name">HTML5</span>
+        <div class="skill-bar"><div class="skill-fill" style="--width: 90%"></div></div>
+        <span class="skill-percent">90%</span>
+      </div>
+      <div class="skill-card" data-skill="css" style="--delay: 0.1s">
+        <div class="skill-icon-wrap">
+          <div class="skill-icon css">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.288l5.373-1.53L18.59 4.414z"/></svg>
+          </div>
+        </div>
+        <span class="skill-name">CSS3</span>
+        <div class="skill-bar"><div class="skill-fill" style="--width: 85%"></div></div>
+        <span class="skill-percent">85%</span>
+      </div>
+      <div class="skill-card" data-skill="js" style="--delay: 0.2s">
+        <div class="skill-icon-wrap">
+          <div class="skill-icon js">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg>
+          </div>
+        </div>
+        <span class="skill-name">JavaScript</span>
+        <div class="skill-bar"><div class="skill-fill" style="--width: 80%"></div></div>
+        <span class="skill-percent">80%</span>
+      </div>
+      <div class="skill-card" data-skill="ts" style="--delay: 0.3s">
+        <div class="skill-icon-wrap">
+          <div class="skill-icon ts">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M1.125 0C.502 0 0 .502 0 1.125v21.75C0 23.498.502 24 1.125 24h21.75c.623 0 1.125-.502 1.125-1.125V1.125C24 .502 23.498 0 22.875 0zm17.363 9.75c.612 0 1.154.037 1.627.111a6.38 6.38 0 0 1 1.306.34v2.458a3.95 3.95 0 0 0-.643-.361 5.093 5.093 0 0 0-.717-.26 5.453 5.453 0 0 0-1.426-.2c-.3 0-.573.028-.819.086a2.1 2.1 0 0 0-.623.242c-.17.104-.3.229-.393.374a.888.888 0 0 0-.14.49c0 .196.053.373.156.529.104.156.252.304.443.444s.423.276.696.41c.273.135.582.274.926.416.47.197.892.407 1.266.628.374.222.695.473.963.753.268.279.472.598.614.957.142.359.214.776.214 1.253 0 .657-.125 1.21-.373 1.656a3.033 3.033 0 0 1-1.012 1.085 4.38 4.38 0 0 1-1.487.596c-.566.12-1.163.18-1.79.18a9.916 9.916 0 0 1-1.84-.164 5.544 5.544 0 0 1-1.512-.493v-2.63a5.033 5.033 0 0 0 3.237 1.2c.333 0 .624-.03.872-.09.249-.06.456-.144.623-.25.166-.108.29-.234.373-.38a1.023 1.023 0 0 0-.074-1.089 2.12 2.12 0 0 0-.537-.5 5.597 5.597 0 0 0-.807-.444 27.72 27.72 0 0 0-1.007-.436c-.918-.383-1.602-.852-2.053-1.405-.45-.553-.676-1.222-.676-2.005 0-.614.123-1.141.369-1.582.246-.441.58-.804 1.004-1.089a4.494 4.494 0 0 1 1.47-.629 7.536 7.536 0 0 1 1.77-.201zm-15.113.188h9.563v2.166H9.506v9.646H6.789v-9.646H3.375z"/></svg>
+          </div>
+        </div>
+        <span class="skill-name">TypeScript</span>
+        <div class="skill-bar"><div class="skill-fill" style="--width: 72%"></div></div>
+        <span class="skill-percent">72%</span>
+      </div>
+      <div class="skill-card" data-skill="python" style="--delay: 0.4s">
+        <div class="skill-icon-wrap">
+          <div class="skill-icon python">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05L0 11.97l.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.26-.02.21-.01h5.74l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09-.33.22zM21.1 6.11l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.26.02-.21.01h-5.74l-.69.05-.59.14-.5.21-.41.28-.33.32-.27.35-.2.36-.15.36-.1.35-.07.32-.04.28-.02.21v3.06h-2.09l-.14-.01-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.05.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.26-.02.21-.01h5.74l.69-.05.59-.14.5-.22.41-.27.33-.32.27-.35.2-.36.15-.37.1-.35.07-.32.04-.27.02-.21V8.09l.05-.64.13-.54.21-.46.26-.38.3-.31.33-.25.35-.19.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h.5zm-4.94 5.99l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09-.33.22z"/></svg>
+          </div>
+        </div>
+        <span class="skill-name">Python</span>
+        <div class="skill-bar"><div class="skill-fill" style="--width: 78%"></div></div>
+        <span class="skill-percent">78%</span>
+      </div>
+      <div class="skill-card" data-skill="ai" style="--delay: 0.5s">
+        <div class="skill-icon-wrap">
+          <div class="skill-icon ai">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+          </div>
+        </div>
+        <span class="skill-name">AI / ML</span>
+        <div class="skill-bar"><div class="skill-fill" style="--width: 65%"></div></div>
+        <span class="skill-percent">65%</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="projects section">
+    <div class="section-header">
+      <span class="section-tag">// top.projects</span>
+      <h2 class="section-title">Featured Work</h2>
+      <p class="section-subtitle">My most recent and notable repositories</p>
+    </div>
+    <div class="projects-grid">
+
+      <!-- Project 1: Trade_Ai -->
+      <div class="project-card featured" data-index="0">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="project-header">
+              <div class="project-icon fintech">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                  <polyline points="16 7 22 7 22 13"/>
+                </svg>
+              </div>
+              <span class="project-badge">🔥 Top Project</span>
+            </div>
+            <h3 class="project-title">Trade AI</h3>
+            <p class="project-desc">
+              A fintech-style trading dashboard with real market charts,
+              demo trading simulation, AI trading insights, and market analysis tools.
+            </p>
+            <div class="project-tags">
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">FinTech</span>
+              <span class="tag">AI</span>
+            </div>
+            <div class="card-flip-hint">Hover to see details →</div>
+          </div>
+          <div class="card-back">
+            <h3>Trade AI</h3>
+            <ul class="project-features">
+              <li>📈 Real-time market charts</li>
+              <li>🤖 AI trading insights engine</li>
+              <li>💹 Demo trading simulation</li>
+              <li>📊 Advanced market analysis</li>
+            </ul>
+            <a href="https://github.com/chizyy7/Trade_Ai" target="_blank" rel="noopener noreferrer" class="project-link">
+              View on GitHub →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2: Nexus -->
+      <div class="project-card" data-index="1">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="project-header">
+              <div class="project-icon edu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                </svg>
+              </div>
+              <span class="project-badge">🆕 Recent</span>
+            </div>
+            <h3 class="project-title">Nexus</h3>
+            <p class="project-desc">
+              A simple yet powerful math learning app built with TypeScript,
+              designed to help students master mathematical concepts interactively.
+            </p>
+            <div class="project-tags">
+              <span class="tag">TypeScript</span>
+              <span class="tag">Education</span>
+              <span class="tag">Math</span>
+            </div>
+            <div class="card-flip-hint">Hover to see details →</div>
+          </div>
+          <div class="card-back">
+            <h3>Nexus</h3>
+            <ul class="project-features">
+              <li>🔢 Interactive math exercises</li>
+              <li>📐 Step-by-step solutions</li>
+              <li>🎯 Progress tracking</li>
+              <li>💡 Built with TypeScript</li>
+            </ul>
+            <a href="https://github.com/chizyy7/Nexus" target="_blank" rel="noopener noreferrer" class="project-link">
+              View on GitHub →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3: Study Mate -->
+      <div class="project-card" data-index="2">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="project-header">
+              <div class="project-icon study">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                  <circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              </div>
+              <span class="project-badge">📚 Tools</span>
+            </div>
+            <h3 class="project-title">Study Mate</h3>
+            <p class="project-desc">
+              A collaborative study companion built with JavaScript
+              to help students organise and optimise their learning sessions.
+            </p>
+            <div class="project-tags">
+              <span class="tag">JavaScript</span>
+              <span class="tag">Productivity</span>
+            </div>
+            <div class="card-flip-hint">Hover to see details →</div>
+          </div>
+          <div class="card-back">
+            <h3>Study Mate</h3>
+            <ul class="project-features">
+              <li>📝 Smart study sessions</li>
+              <li>⏱ Pomodoro timer</li>
+              <li>📋 Note organisation</li>
+              <li>🤝 Collaborative features</li>
+            </ul>
+            <a href="https://github.com/chizyy7/Study-Mate-" target="_blank" rel="noopener noreferrer" class="project-link">
+              View on GitHub →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 4: AI Productivity Planner -->
+      <div class="project-card" data-index="3">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="project-header">
+              <div class="project-icon productivity">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                  <line x1="16" y1="8" x2="8" y2="8"/>
+                  <line x1="16" y1="12" x2="8" y2="12"/>
+                  <line x1="12" y1="16" x2="8" y2="16"/>
+                </svg>
+              </div>
+              <span class="project-badge">🤖 AI</span>
+            </div>
+            <h3 class="project-title">AI Productivity Planner</h3>
+            <p class="project-desc">
+              A task productivity planner for company use with an integrated
+              mini chatbot powered by AI for smart scheduling and assistance.
+            </p>
+            <div class="project-tags">
+              <span class="tag">HTML</span>
+              <span class="tag">AI Chatbot</span>
+              <span class="tag">Enterprise</span>
+            </div>
+            <div class="card-flip-hint">Hover to see details →</div>
+          </div>
+          <div class="card-back">
+            <h3>AI Productivity Planner</h3>
+            <ul class="project-features">
+              <li>🤖 Mini AI chatbot assistant</li>
+              <li>📅 Smart task scheduling</li>
+              <li>🏢 Company-ready solution</li>
+              <li>📊 Team productivity metrics</li>
+            </ul>
+            <a href="https://github.com/chizyy7/Ai-Productivity-Planner-company-use-" target="_blank" rel="noopener noreferrer" class="project-link">
+              View on GitHub →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 5: Champions League ML -->
+      <div class="project-card" data-index="4">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="project-header">
+              <div class="project-icon ml">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"/>
+                  <path d="M12 8l4 4-4 4M8 12h8"/>
+                </svg>
+              </div>
+              <span class="project-badge">⚽ ML</span>
+            </div>
+            <h3 class="project-title">Champions League Predictor</h3>
+            <p class="project-desc">
+              A machine learning model that analyses historical data to predict
+              the winner of the UEFA Champions League tournament.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Python</span>
+              <span class="tag">Machine Learning</span>
+              <span class="tag">Sports</span>
+            </div>
+            <div class="card-flip-hint">Hover to see details →</div>
+          </div>
+          <div class="card-back">
+            <h3>Champions League Predictor</h3>
+            <ul class="project-features">
+              <li>🧠 ML prediction algorithms</li>
+              <li>📊 Historical data analysis</li>
+              <li>⚽ Team performance metrics</li>
+              <li>🏆 Tournament bracket simulation</li>
+            </ul>
+            <a href="https://github.com/chizyy7/Champions-League" target="_blank" rel="noopener noreferrer" class="project-link">
+              View on GitHub →
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 6: Python Game -->
+      <div class="project-card" data-index="5">
+        <div class="card-inner">
+          <div class="card-front">
+            <div class="project-header">
+              <div class="project-icon game">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                  <path d="M16 3H8l-2 4h12z"/>
+                  <line x1="9" y1="14" x2="11" y2="14"/>
+                  <line x1="10" y1="13" x2="10" y2="15"/>
+                  <circle cx="15" cy="14" r="1"/>
+                </svg>
+              </div>
+              <span class="project-badge">🎮 Game</span>
+            </div>
+            <h3 class="project-title">Python Games</h3>
+            <p class="project-desc">
+              A collection of Python game projects built for practice and learning —
+              exploring game loops, graphics, and Python programming fundamentals.
+            </p>
+            <div class="project-tags">
+              <span class="tag">Python</span>
+              <span class="tag">Game Dev</span>
+              <span class="tag">Learning</span>
+            </div>
+            <div class="card-flip-hint">Hover to see details →</div>
+          </div>
+          <div class="card-back">
+            <h3>Python Games</h3>
+            <ul class="project-features">
+              <li>🎮 Interactive game mechanics</li>
+              <li>🖥️ GUI with Python libraries</li>
+              <li>🔁 Game loop architecture</li>
+              <li>📖 Well-commented code</li>
+            </ul>
+            <a href="https://github.com/chizyy7/Main.py" target="_blank" rel="noopener noreferrer" class="project-link">
+              View on GitHub →
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="projects-cta">
+      <a href="https://github.com/chizyy7" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+        See All Repositories
+      </a>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact section">
+    <div class="section-header">
+      <span class="section-tag">// get.in.touch</span>
+      <h2 class="section-title">Let's Connect</h2>
+      <p class="section-subtitle">Open to collaborations, opportunities, and interesting conversations</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          </div>
+          <div>
+            <strong>GitHub</strong>
+            <a href="https://github.com/chizyy7" target="_blank" rel="noopener noreferrer">github.com/chizyy7</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Location</strong>
+            <span>Africa 🌍</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Status</strong>
+            <span class="status-available">● Available for work</span>
+          </div>
+        </div>
+      </div>
+      <div class="contact-card card-3d">
+        <p class="contact-message">
+          Whether you have a project idea, want to collaborate,
+          or just want to say hi — my inbox is always open!
+        </p>
+        <a href="https://github.com/chizyy7" target="_blank" rel="noopener noreferrer" class="btn btn-primary contact-btn">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          Visit My GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <span class="logo-bracket">&lt;</span>Chizy<span class="logo-bracket">/&gt;</span>
+      </div>
+      <p class="footer-text">
+        Designed &amp; Built with ❤️ by <strong>Chizy</strong> — chizyy7
+      </p>
+      <p class="footer-sub">© 2026 · All rights reserved</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
