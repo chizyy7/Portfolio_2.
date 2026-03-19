@@ -366,3 +366,88 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     window.scrollTo({ top, behavior: "smooth" });
   });
 });
+
+// ===== SHOE HERO 3D TILT =====
+(function() {
+  const tiltWrap = document.querySelector('.shoe-tilt-wrap');
+  const heroSec  = document.querySelector('.hero-ad-section');
+
+  if (!tiltWrap || !heroSec) return;
+
+  const isTouch = () => window.matchMedia('(hover: none)').matches;
+
+  // ── Inject brand-word background ─────────────────────────
+  const brandCanvas = document.getElementById('brandBgCanvas');
+  if (brandCanvas) {
+    // 13 brand words cycled across 22 elements via modulo for varied repetition
+    const brands = [
+      'Nike', 'Dunk', 'High', 'Air', 'Force',
+      'Just Do It', 'Swoosh', 'Street', 'Culture',
+      'Jordan', 'Retro', 'Premium', 'Limited',
+    ];
+    for (let i = 0; i < 22; i++) {
+      const span = document.createElement('span');
+      span.className = 'brand-word';
+      span.textContent = brands[i % brands.length];
+      span.style.setProperty('--x',    `${Math.random() * 95}%`);
+      span.style.setProperty('--y',    `${Math.random() * 95}%`);
+      span.style.setProperty('--size', `${0.7 + Math.random() * 1.4}rem`);
+      span.style.setProperty('--dur',  `${5 + Math.random() * 8}s`);
+      span.style.setProperty('--delay',`${Math.random() * -10}s`);
+      brandCanvas.appendChild(span);
+    }
+  }
+
+  // ── Inject background cubes ───────────────────────────────
+  const cubesWrap = document.getElementById('bgCubesWrap');
+  if (cubesWrap) {
+    for (let i = 0; i < 14; i++) {
+      const div = document.createElement('div');
+      div.className = 'bg-cube';
+      div.style.setProperty('--cx',    `${Math.random() * 95}%`);
+      div.style.setProperty('--cy',    `${Math.random() * 95}%`);
+      div.style.setProperty('--cdur',  `${6 + Math.random() * 8}s`);
+      div.style.setProperty('--cdelay',`${Math.random() * -8}s`);
+      cubesWrap.appendChild(div);
+    }
+  }
+
+  // ── Inject floating particles ─────────────────────────────
+  const particlesWrap = document.getElementById('particlesWrap');
+  if (particlesWrap) {
+    for (let i = 0; i < 18; i++) {
+      const div = document.createElement('div');
+      div.className = 'shoe-particle';
+      div.style.setProperty('--px', `${Math.random() * 95}%`);
+      div.style.setProperty('--py', `${Math.random() * 95}%`);
+      div.style.setProperty('--pd', `${Math.random() * -4}s`);
+      particlesWrap.appendChild(div);
+    }
+  }
+
+  // ── Mouse-tilt on desktop ─────────────────────────────────
+  heroSec.addEventListener('mousemove', (e) => {
+    if (isTouch()) return;
+    const rect  = tiltWrap.getBoundingClientRect();
+    const cx    = rect.left + rect.width  / 2;
+    const cy    = rect.top  + rect.height / 2;
+    const dx    = e.clientX - cx;
+    const dy    = e.clientY - cy;
+    const maxTilt = 18;
+    const rx    = (dy / (rect.height / 2)) * -maxTilt;
+    const ry    = (dx / (rect.width  / 2)) *  maxTilt;
+
+    tiltWrap.style.transform =
+      `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+
+    const shoeImg = tiltWrap.querySelector('.shoe-img-3d');
+    if (shoeImg) shoeImg.style.animationPlayState = 'paused';
+  });
+
+  heroSec.addEventListener('mouseleave', () => {
+    tiltWrap.style.transform =
+      'perspective(800px) rotateX(0deg) rotateY(0deg)';
+    const shoeImg = tiltWrap.querySelector('.shoe-img-3d');
+    if (shoeImg) shoeImg.style.animationPlayState = 'running';
+  });
+})();
