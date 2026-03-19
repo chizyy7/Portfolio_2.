@@ -16,119 +16,163 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* ============================================================
-   1. PARTICLE / STAR FIELD CANVAS (3D depth effect)
+   1. 3D WATER CANVAS BACKGROUND (animated ocean / pouring water)
    ============================================================ */
 function initParticleCanvas() {
   const canvas = document.getElementById("bg-canvas");
   if (!canvas) return;
 
   const ctx = canvas.getContext("2d");
-  let W, H, particles, mouseX = 0, mouseY = 0, raf;
+  let W, H, t = 0, raf;
+  let ripples = [];
 
-  const PARTICLE_COUNT = 140;
-  const CONNECTION_DIST = 130;
-  const PRIMARY   = "99,102,241";
-  const ACCENT    = "6,182,212";
+  // Wave layer definitions — layered to create depth / 3D pour effect
+  const WAVE_LAYERS = [
+    { amp: 26, freq: 0.010, speed: 0.55, yRatio: 0.28, alpha: 0.10, color: "0,160,220"  },
+    { amp: 20, freq: 0.016, speed: 0.80, yRatio: 0.38, alpha: 0.14, color: "0,190,245"  },
+    { amp: 15, freq: 0.022, speed: 1.05, yRatio: 0.50, alpha: 0.17, color: "10,215,255" },
+    { amp: 10, freq: 0.030, speed: 1.30, yRatio: 0.60, alpha: 0.21, color: "50,225,255" },
+    { amp:  6, freq: 0.040, speed: 1.60, yRatio: 0.68, alpha: 0.28, color: "120,235,255"},
+  ];
 
   function resize() {
     W = canvas.width  = window.innerWidth;
     H = canvas.height = window.innerHeight;
   }
 
-  function randomBetween(a, b) {
-    return a + Math.random() * (b - a);
+  function addRipple(x, y) {
+    ripples.push({ x, y, r: 0, alpha: 0.55, speed: 2.2 });
   }
 
-  function createParticle() {
-    return {
-      x:    randomBetween(0, W),
-      y:    randomBetween(0, H),
-      z:    randomBetween(0.2, 1.0),           // depth (z=1 = close)
-      vx:   randomBetween(-0.3, 0.3),
-      vy:   randomBetween(-0.3, 0.3),
-      r:    randomBetween(1, 2.5),
-      color: Math.random() > 0.5 ? PRIMARY : ACCENT,
-    };
-  }
-
-  function initParticles() {
-    particles = [];
-    for (let i = 0; i < PARTICLE_COUNT; i++) {
-      particles.push(createParticle());
+  function drawWavePath(layer) {
+    const yBase = H * layer.yRatio;
+    const phase = t * layer.speed;
+    ctx.beginPath();
+    for (let x = 0; x <= W; x += 3) {
+      const y = yBase
+        + Math.sin(x * layer.freq + phase)              * layer.amp
+        + Math.sin(x * layer.freq * 1.8 + phase * 1.35) * layer.amp * 0.38
+        + Math.sin(x * layer.freq * 0.45 + phase * 0.7) * layer.amp * 0.55;
+      x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
     }
+    ctx.lineTo(W, H);
+    ctx.lineTo(0, H);
+    ctx.closePath();
   }
 
   function draw() {
     ctx.clearRect(0, 0, W, H);
 
-    // Subtle gradient overlay for depth
-    const grad = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, Math.max(W, H) * 0.7);
-    grad.addColorStop(0, "rgba(99,102,241,0.04)");
-    grad.addColorStop(1, "rgba(0,0,0,0)");
-    ctx.fillStyle = grad;
+    // ── Deep-ocean gradient base ──────────────────────────────
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0,   "#010a16");
+    bg.addColorStop(0.3, "#031220");
+    bg.addColorStop(0.7, "#041830");
+    bg.addColorStop(1,   "#020c1c");
+    ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
 
-    particles.forEach((p, i) => {
-      // Parallax offset based on mouse
-      const mx = (mouseX / W - 0.5) * 40 * p.z;
-      const my = (mouseY / H - 0.5) * 40 * p.z;
-      const px = p.x + mx;
-      const py = p.y + my;
-
-      // Draw particle
-      ctx.beginPath();
-      ctx.arc(px, py, p.r * p.z, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${p.color},${0.3 + 0.5 * p.z})`;
+    // ── Wave layers (3D depth via stacked translucent fills) ──
+    WAVE_LAYERS.forEach((layer) => {
+      drawWavePath(layer);
+      const yBase = H * layer.yRatio;
+      const grad  = ctx.createLinearGradient(0, yBase - layer.amp * 2.5, 0, H);
+      grad.addColorStop(0,   `rgba(${layer.color},${layer.alpha})`);
+      grad.addColorStop(0.45,`rgba(${layer.color},${(layer.alpha * 0.55).toFixed(3)})`);
+      grad.addColorStop(1,   `rgba(${layer.color},0.01)`);
+      ctx.fillStyle = grad;
       ctx.fill();
-
-      // Draw connections
-      for (let j = i + 1; j < particles.length; j++) {
-        const q  = particles[j];
-        const qx = q.x + (mouseX / W - 0.5) * 40 * q.z;
-        const qy = q.y + (mouseY / H - 0.5) * 40 * q.z;
-        const dx = px - qx;
-        const dy = py - qy;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-
-        if (dist < CONNECTION_DIST) {
-          const alpha = (1 - dist / CONNECTION_DIST) * 0.25 * Math.min(p.z, q.z);
-          ctx.beginPath();
-          ctx.moveTo(px, py);
-          ctx.lineTo(qx, qy);
-          ctx.strokeStyle = `rgba(${p.color},${alpha})`;
-          ctx.lineWidth = 0.6;
-          ctx.stroke();
-        }
-      }
-
-      // Move
-      p.x += p.vx;
-      p.y += p.vy;
-
-      // Wrap
-      if (p.x < -10) p.x = W + 10;
-      else if (p.x > W + 10) p.x = -10;
-      if (p.y < -10) p.y = H + 10;
-      else if (p.y > H + 10) p.y = -10;
     });
 
+    // ── Pouring-water vertical streaks ────────────────────────
+    for (let i = 0; i < 9; i++) {
+      const sx   = ((t * 18 * (i % 2 === 0 ? 1 : -1) + i * (W / 9)) % W + W) % W;
+      const sy   = H * (0.05 + (i * 0.09) % 0.38);
+      const len  = 70 + i * 18;
+      const sg   = ctx.createLinearGradient(sx, sy, sx + len * 0.3, sy + len);
+      sg.addColorStop(0, "rgba(0,210,255,0)");
+      sg.addColorStop(0.4, `rgba(0,210,255,${0.032 + i * 0.004})`);
+      sg.addColorStop(1, "rgba(0,210,255,0)");
+      ctx.beginPath();
+      ctx.moveTo(sx, sy);
+      ctx.lineTo(sx + len * 0.3, sy + len);
+      ctx.strokeStyle = sg;
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+
+    // ── Caustic light blobs (underwater shimmer) ─────────────
+    for (let i = 0; i < 22; i++) {
+      const cx = (Math.sin(t * 0.28 + i * 2.6) * 0.5 + 0.5) * W;
+      const cy = (Math.sin(t * 0.19 + i * 1.9) * 0.5 + 0.5) * H;
+      const r  = 28 + Math.sin(t * 0.75 + i) * 14;
+      const cg = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+      cg.addColorStop(0, "rgba(0,195,255,0.042)");
+      cg.addColorStop(1, "rgba(0,170,255,0)");
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.fillStyle = cg;
+      ctx.fill();
+    }
+
+    // ── Surface sparkle on top wave peaks ────────────────────
+    const top = WAVE_LAYERS[WAVE_LAYERS.length - 1];
+    for (let x = 0; x < W; x += 55) {
+      const wx   = x + Math.sin(t + x * 0.012) * 28;
+      const wy   = H * top.yRatio + Math.sin(wx * top.freq + t * top.speed) * top.amp;
+      const salp = 0.25 + 0.5 * Math.abs(Math.sin(t * 2.2 + x * 0.06));
+      ctx.beginPath();
+      ctx.arc(wx, wy, 1.6, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(190,245,255,${salp})`;
+      ctx.fill();
+    }
+
+    // ── Ripples from mouse clicks ─────────────────────────────
+    ripples = ripples.filter((rip) => rip.alpha > 0.01);
+    ripples.forEach((rip) => {
+      ctx.beginPath();
+      ctx.arc(rip.x, rip.y, rip.r, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(0,215,255,${rip.alpha})`;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+
+      if (rip.r > 18) {
+        ctx.beginPath();
+        ctx.arc(rip.x, rip.y, rip.r * 0.58, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(120,235,255,${rip.alpha * 0.45})`;
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+      }
+
+      rip.r     += rip.speed;
+      rip.speed *= 0.985;
+      rip.alpha *= 0.966;
+    });
+
+    // ── Radial glow pulse at canvas center ───────────────────
+    const pulse = 0.03 + 0.015 * Math.sin(t * 0.8);
+    const rg = ctx.createRadialGradient(W / 2, H * 0.45, 0, W / 2, H * 0.45, Math.max(W, H) * 0.6);
+    rg.addColorStop(0, `rgba(0,180,255,${pulse})`);
+    rg.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, W, H);
+
+    t  += 0.016;
     raf = requestAnimationFrame(draw);
   }
 
   resize();
-  initParticles();
   draw();
 
   window.addEventListener("resize", () => {
     cancelAnimationFrame(raf);
     resize();
-    initParticles();
     draw();
   });
 
-  document.addEventListener("mousemove", (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
+  // Create ripple on click anywhere
+  document.addEventListener("click", (e) => {
+    addRipple(e.clientX, e.clientY);
   });
 }
 
